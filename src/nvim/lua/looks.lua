@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.opt.pumborder = "rounded"
-vim.opt.laststatus = 3
+vim.opt.laststatus = 2
 vim.opt.statusline = "%{%v:lua.require('looks').statusline()%}"
 
 return {
@@ -79,40 +79,6 @@ return {
         table.insert(components, {
             value = "%=",
         })
-
-        -- LSP
-        do
-            local clients = vim.lsp.get_clients({bufnr = 0})
-            if #clients ~= 0 then
-                local counts = vim.diagnostic.count(0)
-                local errors = counts[vim.diagnostic.severity.ERROR] or 0
-                local warnings = counts[vim.diagnostic.severity.WARN] or 0
-
-                if errors > 0 then
-                    table.insert(components, {
-                        value = " "..errors,
-                        style = "MiniTestFail"
-                    })
-                end
-
-                if warnings > 0 then
-                    table.insert(components, {
-                        value = " "..warnings,
-                        style = "WarningMsg"
-                    })
-                end
-
-                local names = {}
-                for _, client in ipairs(clients) do
-                    table.insert(names, client.name)
-                end
-
-                table.insert(components, {
-                    value = table.concat(names, " "),
-                    style = "Comment"
-                })
-            end
-        end
 
         -- Filetype
         do
