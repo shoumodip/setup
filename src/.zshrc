@@ -64,13 +64,17 @@ export WINEDEBUG="-all"
 cd_msvc_sdk() { cd "$HOME/Software/msvc/Windows Kits/10/Include/10.0.26100.0"; }
 
 # FZF
-export FZF_DEFAULT_OPTS='--reverse --no-scrollbar'
-export FZF_DEFAULT_COMMAND='fd -t f -HI'
+export FZF_DEFAULT_OPTS="--reverse --no-scrollbar"
+export FZF_DEFAULT_COMMAND="fd -t f -HI"
+export FZF_ALT_C_COMMAND="fd -t d -HI"
 source <(fzf --zsh)
+
+# Z
+source <(zoxide init zsh)
 
 # Highlighting
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-ZSH_HIGHLIGHT_STYLES[comment]='fg=#928374'
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#928374'
+ZSH_HIGHLIGHT_STYLES[comment]="fg=#928374"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#928374"

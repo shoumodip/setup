@@ -38,6 +38,11 @@ function M.run(opts)
     if opts.flags then
         cmd = cmd.." "..opts.flags
     end
+
+    if opts.accept_query then
+        cmd = cmd.." --bind 'enter:accept-or-print-query'"
+    end
+
     cmd = cmd.." --reverse --no-scrollbar >"..vim.fn.shellescape(temp_stdout)
 
     if opts.cmd then
@@ -104,8 +109,9 @@ end
 
 function M.files()
     M.run {
-        title = "Files",
-        multi = true,
+        title        = "Files",
+        multi        = true,
+        accept_query = true,
     }
 end
 
@@ -113,14 +119,16 @@ function M.git_files()
     vim.fn.system("git rev-parse --is-inside-work-tree >/dev/null 2>/dev/null")
     if vim.v.shell_error == 0 then
         M.run {
-            cmd = "git ls-files --cached --others --exclude-standard",
-            title = "Git Files",
-            multi = true,
+            cmd          = "git ls-files --cached --others --exclude-standard",
+            title        = "Git Files",
+            multi        = true,
+            accept_query = true,
         }
     else
         M.run {
-            title = "Files",
-            multi = true,
+            title        = "Files",
+            multi        = true,
+            accept_query = true,
         }
     end
 end
