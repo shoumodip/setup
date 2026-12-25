@@ -1,3 +1,4 @@
+vim.g.gruvbox_material_disable_italic_comment  = true
 vim.g.gruvbox_material_diagnostic_virtual_text = "colored"
 
 vim.cmd([[
@@ -24,8 +25,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.opt.pumborder = "rounded"
-vim.opt.laststatus = 2
+vim.opt.pumborder  = "rounded"
 vim.opt.statusline = "%{%v:lua.require('looks').statusline()%}"
 
 return {

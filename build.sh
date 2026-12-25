@@ -25,7 +25,6 @@ link .clang-format ~/
 
 link nvim ~/.config/
 link tmux.conf ~/.config/tmux/
-link fonts.conf ~/.config/fontconfig/
 link alacritty.toml ~/.config/alacritty/
 
 link wine ~/.local/bin/
@@ -51,9 +50,9 @@ curl -sL "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tr
 
 chmod +x ~/.local/bin/tree-sitter
 
-# Install Iosevka Nerd Font
-FONT_DIR_PATH="$HOME/.local/share/fonts/Iosevka Nerd Font"
-FONT_ZIP_PATH="Iosevka.zip"
+# Install JetBrainsMono Nerd Font
+FONT_DIR_PATH="$HOME/.local/share/fonts/JetBrainsMono Nerd Font"
+FONT_ZIP_PATH="JetBrainsMono.zip"
 
 mkdir -p "$FONT_DIR_PATH" && cd "$FONT_DIR_PATH"
 curl -LO "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$FONT_ZIP_PATH"

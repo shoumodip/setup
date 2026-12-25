@@ -135,7 +135,7 @@ end
 
 function M.cd()
     M.run {
-        cmd   = "fd -t d . ~",
+        cmd   = "(echo ~; fd -t d . ~)",
         title = "Change Directory",
         accept = vim.cmd.cd
     }
