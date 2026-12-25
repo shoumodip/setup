@@ -94,9 +94,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end
 })
 
-vim.keymap.set("n", "<leader>m", ":Mason<cr>")
-
-vim.keymap.set("n", "<leader>g", ":G<cr>")
+vim.keymap.set("n", "<leader>g", vim.cmd.G)
 vim.keymap.set("n", "<leader>p", ":G push origin main<space>")
 vim.keymap.set("n", "<leader>u", ":G remote add origin git@github.com:")
 vim.keymap.set("n", "<leader>U", ":G remote set-url origin git@github.com:")

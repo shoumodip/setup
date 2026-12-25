@@ -11,8 +11,8 @@ vim.keymap.set("v", "<leader>r", ":s//gc<left><left><left>")
 vim.keymap.set("n", "<leader>r", ":%s//gc<left><left><left>")
 
 vim.keymap.set("n", "<leader>w", "<c-w>")
-vim.keymap.set("n", "<leader>s", ":write<cr>")
-vim.keymap.set("n", "<leader>d", ":bdelete!<cr>")
+vim.keymap.set("n", "<leader>s", vim.cmd.write)
+vim.keymap.set("n", "<leader>d", function () vim.cmd("bdelete!") end)
 vim.keymap.set("n", "<leader><leader>", vim.fn["literate#source"])
 
 local fzf = require("fzf")
@@ -33,4 +33,4 @@ require("oil").setup {
     }
 }
 
-vim.keymap.set("n", "-", ":Oil<cr>")
+vim.keymap.set("n", "-", vim.cmd.Oil)
