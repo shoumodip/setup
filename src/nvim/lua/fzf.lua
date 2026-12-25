@@ -133,6 +133,14 @@ function M.git_files()
     end
 end
 
+function M.cd()
+    M.run {
+        cmd   = "fd -t d . ~",
+        title = "Change Directory",
+        accept = vim.cmd.cd
+    }
+end
+
 function M.buffers()
     local cwd = vim.uv.cwd()
     local refs = {}
